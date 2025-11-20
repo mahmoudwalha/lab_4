@@ -1,0 +1,24 @@
+<h2>Liste des voitures</h2>
+
+<a href="{{ path('voiture_add') }}">+ Ajouter</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Marque</th>
+        <th>Modèle</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for v in voitures %}
+        <tr>
+            <td>{{ v.id }}</td>
+            <td>{{ v.marque }}</td>
+            <td>{{ v.modele }}</td>
+            <td>
+                <a href="{{ path('voiture_edit', {id: v.id}) }}">Modifier</a>
+                <a href="{{ path('voiture_delete', {id: v.id}) }}" onclick="return confirm('Supprimer ?')">Supprimer</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
